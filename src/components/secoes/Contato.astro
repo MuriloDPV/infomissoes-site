@@ -127,10 +127,19 @@ const largura = (nome: string) => (largoNoFim && ultimo === nome ? 'cartao--larg
               </span>
               <span class="cartao__endereco">{site.endereco}</span>
               {site.horario && (
-                <span class="cartao__extra">
+                <div class="cartao__extra cartao__horarios">
                   <Icone nome="relogio" class="size-5 shrink-0" />
-                  {site.horario}
-                </span>
+                  <div class="grid gap-3">
+                    {site.horario.map((bloco) => (
+                      <p>
+                        <strong class="block">{bloco.titulo}</strong>
+                        {bloco.linhas.map((linha) => (
+                          <span class="block">{linha}</span>
+                        ))}
+                      </p>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </div>
@@ -265,6 +274,10 @@ const largura = (nome: string) => (largoNoFim && ultimo === nome ? 'cartao--larg
       gap: 0.5rem;
       color: var(--sup-suave);
       font-size: var(--text-sm);
+    }
+
+    .cartao__horarios {
+      align-items: flex-start;
     }
 
     /* Ação no pé do cartão */

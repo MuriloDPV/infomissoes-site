@@ -65,6 +65,11 @@ export type Diferencial = {
   soComEndereco?: boolean;
 };
 
+export type BlocoHorario = {
+  titulo: string;
+  linhas: string[];
+};
+
 export type Site = {
   nome: string;
   url: string;
@@ -83,7 +88,7 @@ export type Site = {
   mensagemWhatsapp: string;
   telefone: string | null;
   endereco: string | null;
-  horario: string | null;
+  horario: BlocoHorario[] | null;
   cnpj: string | null;
   /** Razão social que aparece no rodapé junto com o CNPJ. */
   razaoSocial: string | null;
@@ -135,8 +140,22 @@ export const site: Site = {
   // Endereço da loja: mudou do 2840 para o 2813 (Murilo, 30/10/2026).
   endereco: 'Av. Senador Pinheiro Machado, 2813 - Centro, São Luiz Gonzaga/RS',
 
-  // Horário da loja (Google Maps, 28/10/2026). A CONFIRMAR o sábado.
-  horario: 'Segunda a sexta, 8h às 12h e 13h30 às 18h · Sábado, 8h às 18h',
+  // Horários da loja, do atendimento e do plantão (Murilo, 12/12/2026). O horário da loja também está
+  // nos dados estruturados de src/layouts/Base.astro: se mudar aqui, mude lá.
+  horario: [
+    {
+      titulo: 'Loja (presencial)',
+      linhas: ['Segunda a sexta: 8h às 12h e 13h30 às 18h', 'Sábado, domingo e feriados: fechada'],
+    },
+    {
+      titulo: 'Atendimento pelo WhatsApp',
+      linhas: ['Segunda a sexta: 8h às 12h e 13h30 às 18h', 'Sábado: 8h às 12h'],
+    },
+    {
+      titulo: 'Plantão pelo WhatsApp (só mensagem)',
+      linhas: ['Segunda a sexta: 18h às 20h30', 'Sábado: 13h30 às 17h', 'Domingo e feriados: 10h às 12h e 14h às 17h'],
+    },
+  ],
 
   // CNPJ da matriz (Receita: INFO MISSOES NET LTDA, Roque Gonzales/RS).
   cnpj: '08.853.712/0001-65',
